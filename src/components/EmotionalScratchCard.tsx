@@ -1,36 +1,60 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
+import type { AbayaSelections } from "../data/types";
 
 interface EmotionalScratchCardProps {
+  selections: AbayaSelections;
   onExploreAbaya: () => void;
   onStartAgain: () => void;
 }
 
-const LETTER_PARAGRAPHS: { text: string; emphasis?: boolean }[] = [
-  { text: "Today, every little choice you made was yours." },
+interface PersonalMessage {
+  headline: string;
+  lines: [string, string];
+}
+
+const PERSONAL_MESSAGES: PersonalMessage[] = [
   {
-    text: "The colours you loved, the style you imagined, the little details you picked — they all came from a part of you that deserves to be heard.",
-  },
-  { text: "And that’s something beautiful.", emphasis: true },
-  {
-    text: "Because every woman deserves the space to express herself, to explore what she loves, to make her own choices, and to feel confident in them.",
-  },
-  { text: "Your choices don’t need anyone else’s approval to be meaningful." },
-  {
-    text: "Never feel that you have to fit into someone else’s idea of beautiful. You have your own imagination, your own preferences, and your own story.",
-  },
-  {
-    text: "Keep exploring. Keep creating. Keep choosing what makes you feel like yourself.",
+    headline: "There’s something beautiful about being YOU.",
+    lines: [
+      "Never let the world make you forget that your voice, your dreams, and your choices matter.",
+      "Keep discovering yourself, expressing yourself, and giving yourself the freedom to be whoever you wish to be.",
+    ],
   },
   {
-    text: "And whenever life gets a little overwhelming, remember that you don’t have to have everything figured out. Trust your heart, give yourself room to grow, and go with the flow.",
+    headline: "Your story belongs to you.",
+    lines: [
+      "You deserve the space to trust your own heart, explore what brings you joy, and choose your own path.",
+      "Never shrink your imagination to fit someone else’s expectations — who you are becoming is worth celebrating.",
+    ],
   },
   {
-    text: "You deserve to feel beautiful, not just in what you wear, but in the freedom to be who you are.",
+    headline: "Every choice you make is yours to own.",
+    lines: [
+      "There is quiet strength in knowing what you love, trusting yourself, and daring to stand apart.",
+      "Keep honouring your individuality, following your curiosity, and creating a life that feels unmistakably yours.",
+    ],
+  },
+  {
+    headline: "The most unforgettable part is you.",
+    lines: [
+      "Your creativity, your confidence, and your freedom to decide what makes you happy are always worth protecting.",
+      "Give yourself permission to dream boldly, express yourself freely, and become everything you hope to be.",
+    ],
   },
 ];
 
+function selectMessageForJourney(selections: AbayaSelections): PersonalMessage {
+  const seed = `${selections.material}-${selections.shape}-${selections.color}-${selections.embellishmentStyle}`;
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return PERSONAL_MESSAGES[hash % PERSONAL_MESSAGES.length];
+}
+
 export function EmotionalScratchCard({
+  selections,
   onExploreAbaya,
   onStartAgain,
 }: EmotionalScratchCardProps) {
@@ -39,6 +63,8 @@ export function EmotionalScratchCard({
   const scratchedCells = useRef(new Set<number>());
   const previousPoint = useRef<{ x: number; y: number } | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
+
+  const message = useMemo(() => selectMessageForJourney(selections), [selections]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -57,7 +83,6 @@ export function EmotionalScratchCard({
 
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-      // Champagne gold & warm beige paper-foil gradient
       const foil = context.createLinearGradient(0, 0, bounds.width, bounds.height);
       foil.addColorStop(0, "#d8cab0");
       foil.addColorStop(0.35, "#efe6d3");
@@ -66,7 +91,6 @@ export function EmotionalScratchCard({
       context.fillStyle = foil;
       context.fillRect(0, 0, bounds.width, bounds.height);
 
-      // Subtle diagonal shimmer texture
       context.strokeStyle = "rgba(255, 255, 255, 0.24)";
       context.lineWidth = 1;
       for (let x = -bounds.height; x < bounds.width + bounds.height; x += 14) {
@@ -76,20 +100,18 @@ export function EmotionalScratchCard({
         context.stroke();
       }
 
-      // Delicate inner frame
       const inset = 16;
       context.strokeStyle = "rgba(122, 104, 73, 0.28)";
       context.lineWidth = 1;
       context.strokeRect(inset, inset, bounds.width - inset * 2, bounds.height - inset * 2);
 
-      // Subtle botanical/star motif above the text
       const centerX = bounds.width / 2;
       const centerY = bounds.height / 2;
 
       context.fillStyle = "#7a6849";
       context.textAlign = "center";
       context.textBaseline = "middle";
-      context.font = 'italic 500 26px "Cormorant Garamond", Georgia, serif';
+      context.font = 'italic 500 25px "Cormorant Garamond", Georgia, serif';
       context.fillText("A little something, just for you...", centerX, centerY - 14);
 
       context.fillStyle = "#6c5e46";
@@ -152,7 +174,7 @@ export function EmotionalScratchCard({
 
   return (
     <section className="summary-scratch-section" aria-label="Your personal summary">
-      <div className={`letter-card ${isRevealed ? "is-revealed" : ""}`}>
+      <div className={`letter-card letter-card--compact ${isRevealed ? "is-revealed" : ""}`}>
         <div className="letter-frame" aria-hidden={!isRevealed}>
           <div className="letter-ornament" aria-hidden="true">
             <svg width="42" height="18" viewBox="0 0 42 18" fill="none">
@@ -166,32 +188,24 @@ export function EmotionalScratchCard({
             </svg>
           </div>
 
-          <h1 className="letter-heading">A Little Reminder, Just for You...</h1>
+          <h1 className="letter-heading">{message.headline}</h1>
 
           <div className="letter-body">
-            {LETTER_PARAGRAPHS.map((paragraph, index) => (
+            {message.lines.map((line, index) => (
               <p
-                key={paragraph.text}
-                className={`letter-paragraph ${paragraph.emphasis ? "is-emphasis" : ""}`}
-                style={{ transitionDelay: `${120 + index * 70}ms` }}
+                key={line}
+                className="letter-paragraph"
+                style={{ transitionDelay: `${160 + index * 120}ms` }}
               >
-                {paragraph.text}
+                {line}
               </p>
             ))}
 
-            <p
-              className="letter-closing-mantra"
-              style={{ transitionDelay: `${120 + LETTER_PARAGRAPHS.length * 70}ms` }}
-            >
-              Your choices. Your creativity. Your magic.
-            </p>
-
             <div
               className="letter-signature"
-              style={{ transitionDelay: `${180 + LETTER_PARAGRAPHS.length * 70}ms` }}
+              style={{ transitionDelay: "420ms" }}
             >
-              <span>With love,</span>
-              <strong>Magic Abaya.</strong>
+              <strong>With love, Magic Abaya ♡</strong>
             </div>
           </div>
         </div>
@@ -251,4 +265,3 @@ export function EmotionalScratchCard({
     </section>
   );
 }
-

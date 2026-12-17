@@ -183,6 +183,7 @@ export default function App() {
       )}
       {step === 5 && (
         <EmotionalScratchCard
+          selections={completeSelections()}
           onExploreAbaya={() => {
             clearPendingAdvance();
             setSkipRevealPrelude(true);

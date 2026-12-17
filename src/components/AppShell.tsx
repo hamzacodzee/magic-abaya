@@ -20,13 +20,14 @@ export function AppShell({
   onRestart,
   children,
 }: AppShellProps) {
+  const isSelection = step <= 3;
   const isReveal = step === 4;
   const isSummary = step === 5;
   const progressPercent = isReveal || isSummary ? 100 : ((step + 1) / totalSelectionSteps) * 100;
   const canGoBack = step > 0;
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${isSelection ? "app-shell--selection" : ""}`}>
       <header className="app-header">
         <div className="app-header-inner">
           <div className="app-header-side app-header-left">
@@ -78,10 +79,14 @@ export function AppShell({
         </div>
       </header>
 
-      <main className={`app-main ${isReveal ? "app-main--reveal" : ""} ${isSummary ? "app-main--summary" : ""}`}>
+      <main
+        className={`app-main ${isSelection ? "app-main--selection" : ""} ${
+          isReveal ? "app-main--reveal" : ""
+        } ${isSummary ? "app-main--summary" : ""}`}
+      >
         <div
           key={step}
-          className={`step-stage ${
+          className={`step-stage ${isSelection ? "step-stage--selection" : ""} ${
             direction === "forward" ? "step-stage--forward" : "step-stage--backward"
           }`}
         >
@@ -95,7 +100,7 @@ export function AppShell({
             Start a new discovery <span aria-hidden="true">↗</span>
           </button>
         ) : (
-          <p className="app-footer-hint">Tap any card to continue</p>
+          <p className="app-footer-hint">Tap center design to select</p>
         )}
       </footer>
     </div>
