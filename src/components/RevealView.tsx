@@ -4,6 +4,7 @@ import type { AbayaSelections } from "../data/types";
 import { matchInventory } from "../services/matchInventory";
 import { CoverflowCarousel } from "./CoverflowCarousel";
 import type { CoverflowItem } from "./CoverflowCarousel";
+import { StepHeader } from "./StepHeader";
 
 interface RevealViewProps {
   selections: AbayaSelections;
@@ -18,6 +19,7 @@ export function RevealView({ selections, onDiscover }: RevealViewProps) {
       inventory.map((item) => ({
         id: item.id,
         title: item.name,
+        description: item.description,
         image: item.images.full,
         imageAlt: item.name,
       })),
@@ -25,11 +27,24 @@ export function RevealView({ selections, onDiscover }: RevealViewProps) {
   );
 
   return (
-    <section className="reveal-dark-section" aria-label="Your matched abaya">
+    <section className="reveal-dark-section step-section--carousel" aria-label="Your matched abaya">
+      <StepHeader
+        eyebrow={
+          match.matchType === "exact"
+            ? "Your Edit · Perfect Match"
+            : "Your Edit · Curated Match"
+        }
+        title={
+          <>
+            Your Signature <em>Abaya</em>
+          </>
+        }
+        subtitle="Swipe to explore. Tap Continue when you’re ready."
+      />
+
       <CoverflowCarousel
         items={items}
         selectedId={match.inventoryItemId}
-        hideDescription
         hideAutoplay
       />
 
