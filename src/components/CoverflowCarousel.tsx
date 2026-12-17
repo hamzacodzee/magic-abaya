@@ -4,7 +4,7 @@ import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 export interface CoverflowItem<T extends string = string> {
   id: T;
   title: string;
-  description: string;
+  description?: string;
   image: string;
   imageAlt?: string;
   swatchTone?: string;
@@ -13,9 +13,11 @@ export interface CoverflowItem<T extends string = string> {
 interface CoverflowCarouselProps<T extends string> {
   items: CoverflowItem<T>[];
   selectedId?: T;
-  pendingId: T | null;
-  onSelect: (id: T) => void;
+  pendingId?: T | null;
+  onSelect?: (id: T) => void;
   autoPlayMs?: number;
+  hideDescription?: boolean;
+  hideAutoplay?: boolean;
 }
 
 function getRelativeOffset(index: number, activeIndex: number, total: number): number {
@@ -34,9 +36,11 @@ function getRelativeOffset(index: number, activeIndex: number, total: number): n
 export function CoverflowCarousel<T extends string>({
   items,
   selectedId,
-  pendingId,
+  pendingId = null,
   onSelect,
   autoPlayMs = 5000,
+  hideDescription = false,
+  hideAutoplay = false,
 }: CoverflowCarouselProps<T>) {
   const initialIndex = selectedId
     ? Math.max(0, items.findIndex((item) => item.id === selectedId))
@@ -223,7 +227,9 @@ export function CoverflowCarousel<T extends string>({
               aria-pressed={isSelected}
               aria-label={
                 isCenter
-                  ? `Select ${item.title}`
+                  ? onSelect
+                    ? `Select ${item.title}`
+                    : item.title
                   : `Preview ${item.title}`
               }
               style={
@@ -243,8 +249,10 @@ export function CoverflowCarousel<T extends string>({
               onClick={() => {
                 if (didDragRef.current || isSelecting) return;
                 if (isCenter) {
-                  setIsPaused(true);
-                  onSelect(item.id);
+                  if (onSelect) {
+                    setIsPaused(true);
+                    onSelect(item.id);
+                  }
                 } else if (isSide) {
                   goToIndex(index);
                 }
@@ -305,10 +313,12 @@ export function CoverflowCarousel<T extends string>({
           )}
           <h2 className="coverflow-title">{activeItem.title}</h2>
         </div>
-        <p className="coverflow-desc">{activeItem.description}</p>
+        {!hideDescription && activeItem.description && (
+          <p className="coverflow-desc">{activeItem.description}</p>
+        )}
       </div>
 
-      {total > 1 && (
+      {!hideAutoplay && total > 1 && (
         <div className="coverflow-autoplay">
           <div className="coverflow-autoplay-meta">
             <span className="coverflow-autoplay-label">

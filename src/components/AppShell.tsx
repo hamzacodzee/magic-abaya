@@ -27,7 +27,11 @@ export function AppShell({
   const canGoBack = step > 0;
 
   return (
-    <div className={`app-shell ${isSelection ? "app-shell--selection" : ""}`}>
+    <div
+      className={`app-shell ${isSelection ? "app-shell--selection" : ""} ${
+        isReveal ? "app-shell--reveal-dark" : ""
+      }`}
+    >
       <header className="app-header">
         <div className="app-header-inner">
           <div className="app-header-side app-header-left">
@@ -95,11 +99,7 @@ export function AppShell({
       </main>
 
       <footer className="app-footer">
-        {isSummary ? null : isReveal ? (
-          <button type="button" className="app-footer-action" onClick={onRestart}>
-            Start a new discovery <span aria-hidden="true">↗</span>
-          </button>
-        ) : (
+        {isSummary || isReveal ? null : (
           <p className="app-footer-hint">Tap center design to select</p>
         )}
       </footer>

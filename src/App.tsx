@@ -27,7 +27,6 @@ export default function App() {
   const [direction, setDirection] = useState<TransitionDirection>("forward");
   const [selections, setSelections] = useState<Partial<AbayaSelections>>({});
   const [pendingSelection, setPendingSelection] = useState<string | null>(null);
-  const [skipRevealPrelude, setSkipRevealPrelude] = useState(false);
   const advanceTimerRef = useRef<number | null>(null);
 
   const clearPendingAdvance = () => {
@@ -63,7 +62,6 @@ export default function App() {
     advanceTimerRef.current = window.setTimeout(() => {
       advanceTimerRef.current = null;
       setPendingSelection(null);
-      setSkipRevealPrelude(false);
       setDirection("forward");
       setStep(nextStep);
       scrollToTopSmooth();
@@ -76,9 +74,6 @@ export default function App() {
       setHasStarted(false);
       return;
     }
-    if (step === 5) {
-      setSkipRevealPrelude(true);
-    }
     setDirection("backward");
     setStep((current) => Math.max(current - 1, 0) as JourneyStep);
     scrollToTopSmooth();
@@ -86,17 +81,8 @@ export default function App() {
 
   const handleRestart = () => {
     clearPendingAdvance();
-    setSkipRevealPrelude(false);
     setDirection("backward");
     setSelections({});
-    setStep(0);
-    scrollToTopSmooth();
-  };
-
-  const handleEditFromReveal = () => {
-    clearPendingAdvance();
-    setSkipRevealPrelude(false);
-    setDirection("backward");
     setStep(0);
     scrollToTopSmooth();
   };
@@ -170,15 +156,12 @@ export default function App() {
       {step === 4 && (
         <RevealView
           selections={completeSelections()}
-          skipPrelude={skipRevealPrelude}
-          onEdit={handleEditFromReveal}
-          onSeeSummary={() => {
+          onDiscover={() => {
             clearPendingAdvance();
             setDirection("forward");
             setStep(5);
             scrollToTopSmooth();
           }}
-          onRestart={handleRestart}
         />
       )}
       {step === 5 && (
@@ -186,7 +169,6 @@ export default function App() {
           selections={completeSelections()}
           onExploreAbaya={() => {
             clearPendingAdvance();
-            setSkipRevealPrelude(true);
             setDirection("backward");
             setStep(4);
             scrollToTopSmooth();
