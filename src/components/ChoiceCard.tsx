@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 interface ChoiceCardProps {
   image: string;
@@ -7,6 +7,8 @@ interface ChoiceCardProps {
   description?: string;
   selected: boolean;
   justSelected?: boolean;
+  dimmed?: boolean;
+  cardIndex?: number;
   onSelect: () => void;
   variant?: "editorial" | "swatch" | "detail";
   swatchTone?: string;
@@ -21,6 +23,8 @@ export function ChoiceCard({
   description,
   selected,
   justSelected = false,
+  dimmed = false,
+  cardIndex = 0,
   onSelect,
   variant = "editorial",
   swatchTone,
@@ -30,9 +34,16 @@ export function ChoiceCard({
   return (
     <button
       type="button"
-      className={`choice-card choice-card--${variant} ${selected ? "is-selected" : ""} ${
-        justSelected ? "is-just-selected" : ""
-      }`}
+      style={{ "--card-index": cardIndex } as CSSProperties}
+      className={[
+        "choice-card",
+        `choice-card--${variant}`,
+        selected ? "is-selected" : "",
+        justSelected ? "is-just-selected" : "",
+        dimmed ? "is-dimmed" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       onClick={onSelect}
       aria-pressed={selected}
     >
@@ -62,4 +73,3 @@ export function ChoiceCard({
     </button>
   );
 }
-

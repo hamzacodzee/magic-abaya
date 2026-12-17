@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AppShell } from "./components/AppShell";
 import type { JourneyStep, TransitionDirection } from "./components/AppShell";
+import { EmotionalScratchCard } from "./components/EmotionalScratchCard";
 import { RevealView } from "./components/RevealView";
 import {
   ColorStep,
@@ -8,6 +9,7 @@ import {
   MaterialStep,
   ShapeStep,
 } from "./components/SelectionSteps";
+import { WelcomeScreen } from "./components/WelcomeScreen";
 import type {
   AbayaSelections,
   ColorId,
@@ -17,13 +19,15 @@ import type {
 } from "./data/types";
 
 const TOTAL_SELECTION_STEPS = 4;
-const AUTO_ADVANCE_DELAY_MS = 230;
+const AUTO_ADVANCE_DELAY_MS = 380;
 
 export default function App() {
+  const [hasStarted, setHasStarted] = useState(false);
   const [step, setStep] = useState<JourneyStep>(0);
   const [direction, setDirection] = useState<TransitionDirection>("forward");
   const [selections, setSelections] = useState<Partial<AbayaSelections>>({});
   const [pendingSelection, setPendingSelection] = useState<string | null>(null);
+  const [skipRevealPrelude, setSkipRevealPrelude] = useState(false);
   const advanceTimerRef = useRef<number | null>(null);
 
   const clearPendingAdvance = () => {
@@ -59,6 +63,7 @@ export default function App() {
     advanceTimerRef.current = window.setTimeout(() => {
       advanceTimerRef.current = null;
       setPendingSelection(null);
+      setSkipRevealPrelude(false);
       setDirection("forward");
       setStep(nextStep);
       scrollToTopSmooth();
@@ -67,7 +72,13 @@ export default function App() {
 
   const handleBack = () => {
     clearPendingAdvance();
-    if (step === 0) return;
+    if (step === 0) {
+      setHasStarted(false);
+      return;
+    }
+    if (step === 5) {
+      setSkipRevealPrelude(true);
+    }
     setDirection("backward");
     setStep((current) => Math.max(current - 1, 0) as JourneyStep);
     scrollToTopSmooth();
@@ -75,6 +86,7 @@ export default function App() {
 
   const handleRestart = () => {
     clearPendingAdvance();
+    setSkipRevealPrelude(false);
     setDirection("backward");
     setSelections({});
     setStep(0);
@@ -83,6 +95,7 @@ export default function App() {
 
   const handleEditFromReveal = () => {
     clearPendingAdvance();
+    setSkipRevealPrelude(false);
     setDirection("backward");
     setStep(0);
     scrollToTopSmooth();
@@ -104,6 +117,19 @@ export default function App() {
       embellishmentStyle: selections.embellishmentStyle,
     };
   };
+
+  if (!hasStarted) {
+    return (
+      <WelcomeScreen
+        onStart={() => {
+          setHasStarted(true);
+          setStep(0);
+          setDirection("forward");
+          scrollToTopSmooth();
+        }}
+      />
+    );
+  }
 
   return (
     <AppShell
@@ -144,8 +170,27 @@ export default function App() {
       {step === 4 && (
         <RevealView
           selections={completeSelections()}
+          skipPrelude={skipRevealPrelude}
           onEdit={handleEditFromReveal}
+          onSeeSummary={() => {
+            clearPendingAdvance();
+            setDirection("forward");
+            setStep(5);
+            scrollToTopSmooth();
+          }}
           onRestart={handleRestart}
+        />
+      )}
+      {step === 5 && (
+        <EmotionalScratchCard
+          onExploreAbaya={() => {
+            clearPendingAdvance();
+            setSkipRevealPrelude(true);
+            setDirection("backward");
+            setStep(4);
+            scrollToTopSmooth();
+          }}
+          onStartAgain={handleRestart}
         />
       )}
     </AppShell>

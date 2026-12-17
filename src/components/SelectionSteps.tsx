@@ -31,8 +31,10 @@ export function MaterialStep({ value, pendingId, onSelect }: StepProps<MaterialI
             title={item.name}
             description={item.description}
             badge={`0${index + 1}`}
+            cardIndex={index}
             selected={value === item.id}
             justSelected={pendingId === item.id}
+            dimmed={pendingId !== null && pendingId !== item.id}
             onSelect={() => onSelect(item.id)}
           />
         ))}
@@ -63,8 +65,10 @@ export function ShapeStep({ value, pendingId, onSelect }: StepProps<ShapeId>) {
             title={item.name}
             description={item.description}
             badge={`0${index + 1}`}
+            cardIndex={index}
             selected={value === item.id}
             justSelected={pendingId === item.id}
+            dimmed={pendingId !== null && pendingId !== item.id}
             onSelect={() => onSelect(item.id)}
           />
         ))}
@@ -95,8 +99,10 @@ export function ColorStep({ value, pendingId, onSelect }: StepProps<ColorId>) {
             title={item.name}
             swatchTone={item.tone}
             badge={`0${index + 1}`}
+            cardIndex={index}
             selected={value === item.id}
             justSelected={pendingId === item.id}
+            dimmed={pendingId !== null && pendingId !== item.id}
             onSelect={() => onSelect(item.id)}
           />
         ))}
@@ -131,8 +137,10 @@ export function EmbellishmentStep({
             title={style.name}
             description={style.description}
             badge={`0${index + 1}`}
+            cardIndex={index}
             selected={value === style.id}
             justSelected={pendingId === style.id}
+            dimmed={pendingId !== null && pendingId !== itemId(style.id)}
             onSelect={() => onSelect(style.id)}
             meta={
               <div className="choice-card-meta">
@@ -150,3 +158,6 @@ export function EmbellishmentStep({
   );
 }
 
+function itemId(id: EmbellishmentId) {
+  return id;
+}

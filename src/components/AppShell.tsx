@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type JourneyStep = 0 | 1 | 2 | 3 | 4;
+export type JourneyStep = 0 | 1 | 2 | 3 | 4 | 5;
 export type TransitionDirection = "forward" | "backward";
 
 interface AppShellProps {
@@ -21,7 +21,8 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const isReveal = step === 4;
-  const progressPercent = isReveal ? 100 : ((step + 1) / totalSelectionSteps) * 100;
+  const isSummary = step === 5;
+  const progressPercent = isReveal || isSummary ? 100 : ((step + 1) / totalSelectionSteps) * 100;
   const canGoBack = step > 0;
 
   return (
@@ -60,7 +61,7 @@ export function AppShell({
 
           <div className="app-header-side app-header-right">
             <span className="app-step-pill" aria-live="polite">
-              {isReveal ? "Your Edit" : `Step ${step + 1} of ${totalSelectionSteps}`}
+              {isSummary ? "Summary" : isReveal ? "Your Edit" : `Step ${step + 1} of ${totalSelectionSteps}`}
             </span>
           </div>
         </div>
@@ -77,7 +78,7 @@ export function AppShell({
         </div>
       </header>
 
-      <main className={`app-main ${isReveal ? "app-main--reveal" : ""}`}>
+      <main className={`app-main ${isReveal ? "app-main--reveal" : ""} ${isSummary ? "app-main--summary" : ""}`}>
         <div
           key={step}
           className={`step-stage ${
@@ -89,7 +90,7 @@ export function AppShell({
       </main>
 
       <footer className="app-footer">
-        {isReveal ? (
+        {isSummary ? null : isReveal ? (
           <button type="button" className="app-footer-action" onClick={onRestart}>
             Start a new discovery <span aria-hidden="true">↗</span>
           </button>
