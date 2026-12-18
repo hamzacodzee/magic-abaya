@@ -5,27 +5,15 @@ export type TransitionDirection = "forward" | "backward";
 
 interface AppShellProps {
   step: JourneyStep;
-  totalSelectionSteps: number;
   direction: TransitionDirection;
   onBack: () => void;
-  onRestart: () => void;
   children: ReactNode;
 }
 
-export function AppShell({
-  step,
-  totalSelectionSteps,
-  direction,
-  onBack,
-  onRestart,
-  children,
-}: AppShellProps) {
+export function AppShell({ step, direction, onBack, children }: AppShellProps) {
   const isSelection = step <= 3;
   const isReveal = step === 4;
   const isSummary = step === 5;
-  const totalJourneySteps = totalSelectionSteps + 2;
-  const progressPercent = ((step + 1) / totalJourneySteps) * 100;
-  const canGoBack = step > 0;
 
   return (
     <div
@@ -33,57 +21,14 @@ export function AppShell({
         isReveal ? "app-shell--reveal-dark" : ""
       }`}
     >
-      <header className="app-header">
-        <div className="app-header-inner">
-          <div className="app-header-side app-header-left">
-            {canGoBack ? (
-              <button
-                type="button"
-                className="app-back-btn"
-                onClick={onBack}
-                aria-label="Go back to previous step"
-              >
-                <span className="app-back-arrow" aria-hidden="true">
-                  ←
-                </span>
-                <span className="app-back-label">Back</span>
-              </button>
-            ) : (
-              <span className="app-header-spacer" aria-hidden="true" />
-            )}
-          </div>
-
-          <button
-            type="button"
-            className="app-brand"
-            onClick={onRestart}
-            aria-label="ABAYA MAGIC — Restart discovery"
-          >
-            <span className="app-brand-monogram">AM</span>
-            <span className="app-brand-name">
-              ABAYA <em>MAGIC</em>
-            </span>
-          </button>
-
-          <div className="app-header-side app-header-right">
-            <span className="app-step-pill" aria-live="polite">
-              {isSummary ? "Summary" : isReveal ? "Your Edit" : `Step ${step + 1} of ${totalSelectionSteps}`}
-            </span>
-          </div>
-        </div>
-
-        <div
-          className="app-progress-bar"
-          role="progressbar"
-          aria-valuemin={1}
-          aria-valuemax={totalJourneySteps}
-          aria-valuenow={step + 1}
-          aria-label={isSummary ? "Discovery complete" : `Step ${step + 1} of ${totalJourneySteps}`}
-        >
-          <div className="app-progress-fill" style={{ width: `${progressPercent}%` }} />
-        </div>
-      </header>
-
+      <button
+        type="button"
+        className="app-back-btn"
+        onClick={onBack}
+        aria-label="Go back"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
       <main
         className={`app-main ${isSelection ? "app-main--selection" : ""} ${
           isReveal ? "app-main--reveal" : ""
@@ -98,7 +43,6 @@ export function AppShell({
           {children}
         </div>
       </main>
-
     </div>
   );
 }

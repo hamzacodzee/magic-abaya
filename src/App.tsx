@@ -18,7 +18,6 @@ import type {
   ShapeId,
 } from "./data/types";
 
-const TOTAL_SELECTION_STEPS = 4;
 const AUTO_ADVANCE_DELAY_MS = 380;
 
 export default function App() {
@@ -120,10 +119,8 @@ export default function App() {
   return (
     <AppShell
       step={step}
-      totalSelectionSteps={TOTAL_SELECTION_STEPS}
       direction={direction}
       onBack={handleBack}
-      onRestart={handleRestart}
     >
       {step === 0 && (
         <MaterialStep

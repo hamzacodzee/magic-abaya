@@ -340,129 +340,6 @@ img {
   color: #f5efe4;
 }
 
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(247, 244, 238, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.app-header-inner {
-  max-width: 920px;
-  margin: 0 auto;
-  height: 58px;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 8px;
-}
-
-.app-header-side {
-  display: flex;
-  align-items: center;
-}
-
-.app-header-left {
-  justify-content: flex-start;
-}
-
-.app-header-right {
-  justify-content: flex-end;
-}
-
-.app-header-spacer {
-  width: 44px;
-  height: 36px;
-}
-
-.app-back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 6px 10px 6px 4px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: color 0.18s ease, background-color 0.18s ease;
-}
-
-.app-back-btn:hover {
-  color: var(--ink);
-  background: rgba(34, 31, 28, 0.04);
-}
-
-.app-back-arrow {
-  font-size: 16px;
-  line-height: 1;
-}
-
-.app-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border: 0;
-  background: transparent;
-  text-align: center;
-}
-
-.app-brand-monogram {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  color: var(--gold);
-  border-right: 1px solid #cfc6b6;
-  padding-right: 8px;
-  line-height: 1;
-}
-
-.app-brand-name {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  white-space: nowrap;
-}
-
-.app-brand-name em {
-  font-style: normal;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.app-step-pill {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  background: var(--surface-warm);
-  border: 1px solid var(--line);
-  padding: 5px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.app-progress-bar {
-  width: 100%;
-  height: 2px;
-  background: rgba(212, 203, 187, 0.55);
-  overflow: hidden;
-}
-
-.app-progress-fill {
-  height: 100%;
-  background: var(--gold);
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .app-main {
   flex: 1;
   width: 100%;
@@ -474,12 +351,46 @@ img {
   justify-content: center;
 }
 
+.app-back-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(165, 140, 100, 0.3);
+  border-radius: 50%;
+  background: rgba(253, 252, 249, 0.78);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.app-back-btn:hover {
+  background: var(--surface);
+  transform: translateX(-2px);
+}
+
+.app-shell--reveal-dark .app-back-btn {
+  border-color: rgba(215, 190, 147, 0.3);
+  background: rgba(28, 25, 22, 0.78);
+  color: #f5efe4;
+}
+
+.app-shell--reveal-dark .app-back-btn:hover {
+  background: #2a2520;
+}
+
 .app-main--selection,
 .app-main--reveal {
   flex: 1 1 0%;
   min-height: 0;
   max-width: 920px;
-  padding: 12px 14px 18px;
+  padding: 24px 14px;
   justify-content: flex-start;
   overflow: hidden;
 }
@@ -555,19 +466,6 @@ img {
 .app-footer-action span {
   color: var(--gold);
   margin-left: 4px;
-}
-
-.app-shell--selection .app-header-inner {
-  height: 50px;
-}
-
-.app-shell--selection .app-footer {
-  flex: 0 0 auto;
-  padding: 4px 16px 10px;
-}
-
-.app-shell--selection .app-footer-hint {
-  font-size: 10px;
 }
 
 /* ==========================================================================
@@ -780,10 +678,6 @@ img {
   font-size: 12px;
   font-weight: 600;
   box-shadow: 0 4px 12px rgba(34, 31, 28, 0.18);
-}
-
-.coverflow-arrow {
-  display: none;
 }
 
 .coverflow-caption {
@@ -1086,54 +980,6 @@ img {
    FINAL REVELATION SCREEN (DARK INVERTED LUXURY THEME)
    ========================================================================== */
 
-.app-shell--reveal-dark .app-header {
-  background: rgba(18, 16, 14, 0.78);
-}
-
-.app-shell--reveal-dark .app-header-inner {
-  height: 50px;
-}
-
-.app-shell--reveal-dark .app-back-btn {
-  color: rgba(245, 239, 228, 0.72);
-}
-
-.app-shell--reveal-dark .app-back-btn:hover {
-  color: #f5efe4;
-  background: rgba(245, 239, 228, 0.08);
-}
-
-.app-shell--reveal-dark .app-brand-monogram {
-  color: #d7be93;
-  border-right-color: rgba(215, 190, 147, 0.28);
-}
-
-.app-shell--reveal-dark .app-brand-name {
-  color: #f5efe4;
-}
-
-.app-shell--reveal-dark .app-brand-name em {
-  color: rgba(245, 239, 228, 0.65);
-}
-
-.app-shell--reveal-dark .app-step-pill {
-  background: rgba(215, 190, 147, 0.12);
-  border-color: rgba(215, 190, 147, 0.28);
-  color: #dec79e;
-}
-
-.app-shell--reveal-dark .app-progress-bar {
-  background: rgba(215, 190, 147, 0.16);
-}
-
-.app-shell--reveal-dark .app-progress-fill {
-  background: #d7be93;
-}
-
-.app-shell--reveal-dark .app-footer {
-  display: none;
-}
-
 .reveal-dark-section {
   flex: 1 1 0%;
   min-height: 0;
@@ -1193,17 +1039,6 @@ img {
 .app-shell--reveal-dark .coverflow-selected-badge {
   background: #d7be93;
   color: #151311;
-}
-
-.app-shell--reveal-dark .coverflow-arrow {
-  background: rgba(28, 25, 22, 0.84);
-  border-color: rgba(215, 190, 147, 0.3);
-  color: #f5efe4;
-}
-
-.app-shell--reveal-dark .coverflow-arrow:hover {
-  background: #2a2520;
-  border-color: #d7be93;
 }
 
 .app-shell--reveal-dark .coverflow-title {
@@ -1422,6 +1257,8 @@ img {
    ========================================================================== */
 
 .app-main--summary {
+  position: relative;
+  z-index: 1;
   max-width: 680px;
   justify-content: center;
   padding-top: 24px;
@@ -1429,6 +1266,8 @@ img {
 }
 
 .summary-scratch-section {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -1436,8 +1275,81 @@ img {
   gap: 18px;
 }
 
+.rose-petal-layer {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rose-petal {
+  position: absolute;
+  top: var(--petal-top, -42px);
+  width: 38px;
+  height: 31px;
+  opacity: 0.72;
+  animation: rose-petal-fall linear infinite;
+}
+
+.rose-petal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(104, 10, 20, 0.2));
+}
+
+.rose-petal-fold {
+  fill: none;
+  stroke: rgba(255, 112, 112, 0.42);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.rose-petal--1 .rose-petal-fold {
+  stroke: rgba(255, 125, 120, 0.38);
+  transform: rotate(-12deg);
+  transform-origin: center;
+}
+
+.rose-petal--2 .rose-petal-fold {
+  stroke: rgba(255, 145, 135, 0.36);
+  transform: rotate(13deg);
+  transform-origin: center;
+}
+
+@keyframes rose-petal-fall {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) rotate(var(--petal-rotation));
+  }
+  15% {
+    opacity: 0.84;
+  }
+  68% {
+    opacity: 0.72;
+  }
+  82% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        var(--petal-drift),
+        calc(110vh - var(--petal-top, -42px)),
+        0
+      )
+      rotate(calc(var(--petal-rotation) + 540deg));
+  }
+}
+
 .letter-card {
   position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 460px;
   border-radius: 20px;
@@ -1655,6 +1567,8 @@ img {
 }
 
 .letter-final-actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1797,17 +1711,13 @@ img {
    ========================================================================== */
 
 @media (min-width: 640px) {
-  .app-header-inner {
-    height: 66px;
-    padding: 0 24px;
-  }
-
   .app-main {
     padding: 28px 24px 36px;
   }
 
-  .app-main--selection {
-    padding: 12px 24px 18px;
+  .app-main--selection,
+  .app-main--reveal {
+    padding: 32px 24px;
   }
 
   .coverflow-card {
@@ -1820,42 +1730,6 @@ img {
 
   .coverflow-card.is-right {
     transform: translate3d(calc(56% + var(--drag-x, 0px)), 0, 0) scale(0.82);
-  }
-
-  .coverflow-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 4;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: rgba(253, 252, 249, 0.88);
-    backdrop-filter: blur(6px);
-    color: var(--ink);
-    font-size: 22px;
-    line-height: 1;
-    display: grid;
-    place-items: center;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .coverflow-arrow:hover {
-    background: #ffffff;
-    border-color: var(--gold);
-  }
-
-  .coverflow-arrow:active {
-    transform: translateY(-50%) scale(0.94);
-  }
-
-  .coverflow-arrow--prev {
-    left: 16px;
-  }
-
-  .coverflow-arrow--next {
-    right: 16px;
   }
 
   .step-header {
@@ -1950,6 +1824,10 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rose-petal-layer {
+    display: none;
+  }
+
   .welcome-bg-image,
   .welcome-brand,
   .welcome-eyebrow,
@@ -1975,7 +1853,6 @@ img {
   .choice-card,
   .choice-card-media img,
   .slideshow-image,
-  .app-progress-fill,
   .letter-ornament,
   .letter-heading,
   .letter-paragraph,

@@ -289,32 +289,6 @@ export function CoverflowCarousel<T extends string>({
           );
         })}
 
-        {total > 1 && (
-          <>
-            <button
-              type="button"
-              className="coverflow-arrow coverflow-arrow--prev"
-              onClick={(e) => {
-                e.stopPropagation();
-                goPrev();
-              }}
-              aria-label="Previous design"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className="coverflow-arrow coverflow-arrow--next"
-              onClick={(e) => {
-                e.stopPropagation();
-                goNext();
-              }}
-              aria-label="Next design"
-            >
-              ›
-            </button>
-          </>
-        )}
       </div>
 
       <div key={activeItem.id} className="coverflow-caption">
