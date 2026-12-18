@@ -1,6 +1,6 @@
+import type { PointerEvent as ReactPointerEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { PointerEvent as ReactPointerEvent } from "react";
 import { getInventoryItem } from "../data/catalog";
 import type { AbayaSelections } from "../data/types";
 import { matchInventory } from "../services/matchInventory";
@@ -83,6 +83,10 @@ export function EmotionalScratchCard({
             const top = (index * 47) % 80 - 30;
             const drift = ((index * 29) % 110) - 55;
             const rotation = (index * 41) % 90 - 45;
+            const depth = ((index * 13) % 100) / 100;
+            const startScale = 0.58 + depth * 0.5;
+            const endScale = 0.92 + depth * 0.72;
+            const tilt = (index * 23) % 70 - 35;
             const petalPath = ROSE_PETAL_PATHS[index % ROSE_PETAL_PATHS.length];
 
             return (
@@ -96,6 +100,15 @@ export function EmotionalScratchCard({
                   animationDelay: `-${delay}s`,
                   ["--petal-drift" as string]: `${drift}px`,
                   ["--petal-rotation" as string]: `${rotation}deg`,
+                  ["--petal-start-z" as string]: `${-220 + depth * 130}px`,
+                  ["--petal-end-z" as string]: `${100 + depth * 260}px`,
+                  ["--petal-start-scale" as string]: `${startScale}`,
+                  ["--petal-end-scale" as string]: `${endScale}`,
+                  ["--petal-mid-drift" as string]: `${drift * -0.35}px`,
+                  ["--petal-tilt" as string]: `${tilt}deg`,
+                  ["--petal-mid-tilt" as string]: `${tilt * -0.45}deg`,
+                  ["--petal-end-tilt" as string]: `${tilt * -1}deg`,
+                  ["--petal-blur" as string]: `${depth * 1.2}px`,
                 }}
               >
                 <svg viewBox="0 0 44 36" focusable="false">
@@ -288,7 +301,7 @@ export function EmotionalScratchCard({
               className="letter-signature"
               style={{ transitionDelay: "340ms" }}
             >
-              <strong>May Allah grant you and ummah Jannah. Aameen.</strong>
+              <strong>May Allah fullfil all your wishes. Aameen.</strong>
             </div>
           </div>
         </div>

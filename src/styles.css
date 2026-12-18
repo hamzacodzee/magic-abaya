@@ -1283,6 +1283,8 @@ img {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  perspective: 900px;
+  transform-style: preserve-3d;
   pointer-events: none;
 }
 
@@ -1292,6 +1294,8 @@ img {
   width: 38px;
   height: 31px;
   opacity: 0.72;
+  transform-style: preserve-3d;
+  filter: blur(var(--petal-blur, 0));
   animation: rose-petal-fall linear infinite;
 }
 
@@ -1325,7 +1329,20 @@ img {
 @keyframes rose-petal-fall {
   0% {
     opacity: 0.72;
-    transform: translate3d(0, 0, 0) rotate(var(--petal-rotation));
+    transform:
+      translate3d(0, 0, var(--petal-start-z))
+      rotateX(var(--petal-tilt))
+      rotateY(-12deg)
+      rotateZ(var(--petal-rotation))
+      scale(var(--petal-start-scale));
+  }
+  45% {
+    transform:
+      translate3d(var(--petal-mid-drift), 45vh, 30px)
+      rotateX(var(--petal-mid-tilt))
+      rotateY(18deg)
+      rotateZ(calc(var(--petal-rotation) + 230deg))
+      scale(calc(var(--petal-start-scale) + 0.16));
   }
   15% {
     opacity: 0.84;
@@ -1341,9 +1358,12 @@ img {
     transform: translate3d(
         var(--petal-drift),
         calc(110vh - var(--petal-top, -42px)),
-        0
+        var(--petal-end-z)
       )
-      rotate(calc(var(--petal-rotation) + 540deg));
+      rotateX(var(--petal-end-tilt))
+      rotateY(-22deg)
+      rotateZ(calc(var(--petal-rotation) + 540deg))
+      scale(var(--petal-end-scale));
   }
 }
 
