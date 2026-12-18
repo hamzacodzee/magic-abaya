@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
+import { getInventoryItem } from "../data/catalog";
 import type { AbayaSelections } from "../data/types";
+import { matchInventory } from "../services/matchInventory";
 
 interface EmotionalScratchCardProps {
   selections: AbayaSelections;
@@ -10,47 +12,39 @@ interface EmotionalScratchCardProps {
 
 interface PersonalMessage {
   headline: string;
-  lines: [string, string];
+  paragraph: string;
 }
 
-const PERSONAL_MESSAGES: PersonalMessage[] = [
-  {
-    headline: "There’s something beautiful about being YOU.",
-    lines: [
-      "Never let the world make you forget that your voice, your dreams, and your choices matter.",
-      "Keep discovering yourself, expressing yourself, and giving yourself the freedom to be whoever you wish to be.",
-    ],
-  },
-  {
-    headline: "Your story belongs to you.",
-    lines: [
-      "You deserve the space to trust your own heart, explore what brings you joy, and choose your own path.",
-      "Never shrink your imagination to fit someone else’s expectations — who you are becoming is worth celebrating.",
-    ],
-  },
-  {
-    headline: "Every choice you make is yours to own.",
-    lines: [
-      "There is quiet strength in knowing what you love, trusting yourself, and daring to stand apart.",
-      "Keep honouring your individuality, following your curiosity, and creating a life that feels unmistakably yours.",
-    ],
-  },
-  {
-    headline: "The most unforgettable part is you.",
-    lines: [
-      "Your creativity, your confidence, and your freedom to decide what makes you happy are always worth protecting.",
-      "Give yourself permission to dream boldly, express yourself freely, and become everything you hope to be.",
-    ],
-  },
+const PARAGRAPH_VARIATIONS: string[] = [
+  "Never let the world make you forget that your voice, your dreams, and your choices matter. Keep trusting your heart, expressing yourself freely, and becoming whoever you wish to be.",
+  "You deserve the space to trust your own heart, explore what brings you joy, and choose your own path — because who you are becoming is always worth celebrating.",
+  "There is quiet strength in knowing what you love and daring to stand apart. Keep honouring your individuality and creating a life that feels unmistakably yours.",
+  "Your creativity, your confidence, and your freedom to decide what makes you happy are always worth protecting. Give yourself permission to dream boldly and shine as yourself.",
+];
+
+const HEADLINE_TEMPLATES: ((abayaName: string) => string)[] = [
+  (name) => `The Magic Behind ${name} Is You.`,
+  (name) => `${name} Was Just the Beginning — You Are the Story.`,
+  (name) => `Every Choice Led to ${name}, Yet You Are the True Beauty.`,
+  (name) => `You Brought ${name} to Life — Never Forget Your Light.`,
 ];
 
 function selectMessageForJourney(selections: AbayaSelections): PersonalMessage {
+  const match = matchInventory(selections);
+  const item = getInventoryItem(match.inventoryItemId);
+  const abayaName = item?.name ?? "Your Abaya";
+
   const seed = `${selections.material}-${selections.shape}-${selections.color}-${selections.embellishmentStyle}`;
   let hash = 0;
   for (let i = 0; i < seed.length; i += 1) {
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
-  return PERSONAL_MESSAGES[hash % PERSONAL_MESSAGES.length];
+
+  const index = hash % PARAGRAPH_VARIATIONS.length;
+  return {
+    headline: HEADLINE_TEMPLATES[index](abayaName),
+    paragraph: PARAGRAPH_VARIATIONS[index],
+  };
 }
 
 export function EmotionalScratchCard({
@@ -142,7 +136,7 @@ export function EmotionalScratchCard({
     if (!context) return;
 
     context.globalCompositeOperation = "destination-out";
-    context.lineWidth = 44;
+    context.lineWidth = 88;
     context.lineCap = "round";
     context.lineJoin = "round";
     context.beginPath();
@@ -160,9 +154,18 @@ export function EmotionalScratchCard({
       const ratio = step / steps;
       const x = previous.x + (point.x - previous.x) * ratio;
       const y = previous.y + (point.y - previous.y) * ratio;
-      const column = Math.min(columns - 1, Math.max(0, Math.floor((x / bounds.width) * columns)));
-      const row = Math.min(rows - 1, Math.max(0, Math.floor((y / bounds.height) * rows)));
-      scratchedCells.current.add(row * columns + column);
+      const centerCol = Math.min(columns - 1, Math.max(0, Math.floor((x / bounds.width) * columns)));
+      const centerRow = Math.min(rows - 1, Math.max(0, Math.floor((y / bounds.height) * rows)));
+
+      for (let dr = -1; dr <= 1; dr += 1) {
+        for (let dc = -1; dc <= 1; dc += 1) {
+          const r = centerRow + dr;
+          const c = centerCol + dc;
+          if (r >= 0 && r < rows && c >= 0 && c < columns) {
+            scratchedCells.current.add(r * columns + c);
+          }
+        }
+      }
     }
 
     previousPoint.current = point;
@@ -191,21 +194,18 @@ export function EmotionalScratchCard({
           <h1 className="letter-heading">{message.headline}</h1>
 
           <div className="letter-body">
-            {message.lines.map((line, index) => (
-              <p
-                key={line}
-                className="letter-paragraph"
-                style={{ transitionDelay: `${160 + index * 120}ms` }}
-              >
-                {line}
-              </p>
-            ))}
+            <p
+              className="letter-paragraph"
+              style={{ transitionDelay: "180ms" }}
+            >
+              {message.paragraph}
+            </p>
 
             <div
               className="letter-signature"
-              style={{ transitionDelay: "420ms" }}
+              style={{ transitionDelay: "340ms" }}
             >
-              <strong>With love, Magic Abaya ♡</strong>
+              <strong>May Allah grant you and ummah Jannah. Aameen.</strong>
             </div>
           </div>
         </div>
