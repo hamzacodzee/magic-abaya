@@ -131,7 +131,12 @@ export function EmotionalScratchCard({
       x: event.clientX - bounds.left,
       y: event.clientY - bounds.top,
     };
-    const previous = previousPoint.current ?? point;
+    const previous = previousPoint.current;
+    if (!previous) {
+      previousPoint.current = point;
+      return;
+    }
+
     const context = canvas.getContext("2d");
     if (!context) return;
 

@@ -258,6 +258,8 @@ img {
 }
 
 .welcome-cta-btn {
+  position: relative;
+  overflow: hidden;
   min-height: 52px;
   padding: 0 26px;
   border: 1px solid rgba(228, 207, 169, 0.55);
@@ -477,13 +479,9 @@ img {
   flex: 1 1 0%;
   min-height: 0;
   max-width: 920px;
-  padding: 10px 14px 4px;
+  padding: 12px 14px 18px;
   justify-content: flex-start;
   overflow: hidden;
-}
-
-.app-main--reveal {
-  padding: 12px 14px 18px;
 }
 
 .step-stage {
@@ -596,7 +594,7 @@ img {
 .app-shell--selection .step-header,
 .app-shell--reveal-dark .step-header {
   flex: 0 0 auto;
-  margin-bottom: 8px;
+  margin-bottom: 36px;
 }
 
 .step-eyebrow {
@@ -673,7 +671,7 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 36px;
 }
 
 .coverflow-stage {
@@ -831,7 +829,7 @@ img {
 }
 
 .coverflow-desc {
-  margin: 3px auto 0;
+  margin: 8px auto 0;
   max-width: 390px;
   font-size: 12px;
   line-height: 1.38;
@@ -1320,6 +1318,12 @@ img {
 }
 
 .reveal-discover-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
   min-width: 176px;
   min-height: 46px;
   padding: 0 32px;
@@ -1346,6 +1350,47 @@ img {
 
 .reveal-discover-btn:active {
   transform: scale(0.97);
+}
+
+.reveal-discover-btn:hover .reveal-cta-arrow {
+  transform: translate(2px, -2px);
+}
+
+.cta-progress-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.welcome-cta-btn > span:not(.cta-progress-track),
+.reveal-discover-btn > span:not(.cta-progress-track) {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-progress-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: #d7be93;
+  animation: cta-progress-fill 5s linear forwards;
+}
+
+@keyframes cta-progress-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-progress-fill {
+    animation-duration: 0.01ms;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1757,16 +1802,12 @@ img {
     padding: 0 24px;
   }
 
-  .app-shell--selection .app-header-inner {
-    height: 54px;
-  }
-
   .app-main {
     padding: 28px 24px 36px;
   }
 
   .app-main--selection {
-    padding: 12px 24px 6px;
+    padding: 12px 24px 18px;
   }
 
   .coverflow-card {

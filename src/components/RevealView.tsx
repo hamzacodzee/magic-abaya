@@ -86,7 +86,13 @@ export function RevealView({ selections, onDiscover }: RevealViewProps) {
           className="reveal-discover-btn"
           onClick={onDiscover}
         >
-          Continue
+          <span>Continue</span>
+          <span className="welcome-cta-arrow reveal-cta-arrow" aria-hidden="true">
+            ↗
+          </span>
+          <span className="cta-progress-track" aria-hidden="true">
+            <span className="cta-progress-fill" />
+          </span>
         </button>
       </div>
     </section>

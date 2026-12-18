@@ -23,7 +23,8 @@ export function AppShell({
   const isSelection = step <= 3;
   const isReveal = step === 4;
   const isSummary = step === 5;
-  const progressPercent = isReveal || isSummary ? 100 : ((step + 1) / totalSelectionSteps) * 100;
+  const totalJourneySteps = totalSelectionSteps + 2;
+  const progressPercent = ((step + 1) / totalJourneySteps) * 100;
   const canGoBack = step > 0;
 
   return (
@@ -75,9 +76,9 @@ export function AppShell({
           className="app-progress-bar"
           role="progressbar"
           aria-valuemin={1}
-          aria-valuemax={totalSelectionSteps}
-          aria-valuenow={Math.min(step + 1, totalSelectionSteps)}
-          aria-label={isReveal ? "Discovery complete" : `Step ${step + 1} of ${totalSelectionSteps}`}
+          aria-valuemax={totalJourneySteps}
+          aria-valuenow={step + 1}
+          aria-label={isSummary ? "Discovery complete" : `Step ${step + 1} of ${totalJourneySteps}`}
         >
           <div className="app-progress-fill" style={{ width: `${progressPercent}%` }} />
         </div>

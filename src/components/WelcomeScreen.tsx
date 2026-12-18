@@ -64,6 +64,9 @@ export function WelcomeScreen({ onStart }: WelcomeScreenProps) {
               <span className="welcome-cta-arrow" aria-hidden="true">
                 ↗
               </span>
+              <span className="cta-progress-track" aria-hidden="true">
+                <span className="cta-progress-fill" />
+              </span>
             </button>
           </div>
         </div>
@@ -71,4 +74,3 @@ export function WelcomeScreen({ onStart }: WelcomeScreenProps) {
     </div>
   );
 }
-
