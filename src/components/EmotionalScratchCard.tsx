@@ -42,6 +42,26 @@ const ROSE_PETAL_PATHS = [
   "M22.5 2.3C29.4 3.2 36.8 8.1 38.7 14.8C40.6 21.7 35.9 27.9 30.3 31.1C24.1 34.6 15 32.7 9.6 28.5C4.6 24.6 3.8 19.5 7.2 13.6C10.5 8 16 2.7 22.5 2.3Z",
 ];
 
+interface AmbientPetalSpec {
+  left: string;
+  top: string;
+  size: number;
+  rotate: number;
+  tone: "red" | "pink";
+  delay: string;
+  duration: string;
+}
+
+const AMBIENT_PETALS: AmbientPetalSpec[] = [
+  { left: "63%", top: "74%", size: 17, rotate: -28, tone: "red", delay: "0s", duration: "5.2s" },
+  { left: "58%", top: "86%", size: 19, rotate: 24, tone: "red", delay: "-1.4s", duration: "5.8s" },
+  { left: "69%", top: "89%", size: 18, rotate: -18, tone: "pink", delay: "-2.6s", duration: "6.1s" },
+  { left: "101%", top: "24%", size: 16, rotate: 52, tone: "red", delay: "-0.8s", duration: "5.5s" },
+  { left: "104%", top: "40%", size: 22, rotate: -36, tone: "pink", delay: "-3.1s", duration: "6.4s" },
+  { left: "107%", top: "55%", size: 21, rotate: 18, tone: "red", delay: "-1.9s", duration: "5.7s" },
+  { left: "107%", top: "78%", size: 20, rotate: 42, tone: "red", delay: "-2.2s", duration: "6.0s" },
+];
+
 function selectMessageForJourney(selections: AbayaSelections): PersonalMessage {
   const match = matchInventory(selections);
   const item = getInventoryItem(match.inventoryItemId);
@@ -165,39 +185,109 @@ export function EmotionalScratchCard({
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
       const foil = context.createLinearGradient(0, 0, bounds.width, bounds.height);
-      foil.addColorStop(0, "#d8cab0");
-      foil.addColorStop(0.35, "#efe6d3");
-      foil.addColorStop(0.68, "#dfd1b5");
-      foil.addColorStop(1, "#cbb996");
+      foil.addColorStop(0, "#f5ead6");
+      foil.addColorStop(0.32, "#fdf9ef");
+      foil.addColorStop(0.68, "#fffdf8");
+      foil.addColorStop(1, "#f3e5cb");
       context.fillStyle = foil;
       context.fillRect(0, 0, bounds.width, bounds.height);
 
-      context.strokeStyle = "rgba(255, 255, 255, 0.24)";
-      context.lineWidth = 1;
-      for (let x = -bounds.height; x < bounds.width + bounds.height; x += 14) {
+      // Soft warm golden radial glow near the bouquet side
+      const warmGlow = context.createRadialGradient(
+        bounds.width * 0.72,
+        bounds.height * 0.54,
+        12,
+        bounds.width * 0.72,
+        bounds.height * 0.54,
+        bounds.width * 0.45,
+      );
+      warmGlow.addColorStop(0, "rgba(255, 248, 232, 0.85)");
+      warmGlow.addColorStop(0.55, "rgba(255, 244, 218, 0.3)");
+      warmGlow.addColorStop(1, "rgba(255, 244, 218, 0)");
+      context.fillStyle = warmGlow;
+      context.fillRect(0, 0, bounds.width, bounds.height);
+
+      // Subtle inner double rounded-rect gold border
+      const drawRoundedRect = (x: number, y: number, w: number, h: number, r: number) => {
         context.beginPath();
-        context.moveTo(x, 0);
-        context.lineTo(x + bounds.height * 0.65, bounds.height);
+        context.roundRect(x, y, w, h, r);
         context.stroke();
-      }
+      };
 
-      const inset = 16;
-      context.strokeStyle = "rgba(122, 104, 73, 0.28)";
+      context.strokeStyle = "rgba(196, 168, 120, 0.42)";
       context.lineWidth = 1;
-      context.strokeRect(inset, inset, bounds.width - inset * 2, bounds.height - inset * 2);
+      drawRoundedRect(10, 10, bounds.width - 20, bounds.height - 20, 14);
 
-      const centerX = bounds.width / 2;
+      context.strokeStyle = "rgba(196, 168, 120, 0.28)";
+      context.lineWidth = 1;
+      drawRoundedRect(15, 15, bounds.width - 30, bounds.height - 30, 10);
+
+      const textCenterX = bounds.width >= 520 ? bounds.width * 0.41 : bounds.width / 2;
       const centerY = bounds.height / 2;
 
-      context.fillStyle = "#7a6849";
+      context.fillStyle = "#7a5e36";
       context.textAlign = "center";
       context.textBaseline = "middle";
-      context.font = 'italic 500 25px "Cormorant Garamond", Georgia, serif';
-      context.fillText("A little something, just for you...", centerX, centerY - 14);
+      context.font = '500 28px "Cormorant Garamond", Georgia, serif';
+      context.fillText("A little something, just for you...", textCenterX, centerY - 22);
 
-      context.fillStyle = "#6c5e46";
-      context.font = '500 12px "DM Sans", -apple-system, sans-serif';
-      context.fillText("Scratch to reveal your surprise.", centerX, centerY + 22);
+      context.fillStyle = "#6c593e";
+      context.font = '500 13px "DM Sans", -apple-system, sans-serif';
+      context.fillText("Scratch to reveal your surprise.", textCenterX, centerY + 14);
+
+      // Ornamental divider with nested diamond below subtitle
+      const dividerY = centerY + 42;
+      const lineHalfSpan = 104;
+      const gapHalf = 14;
+
+      const leftLineGrad = context.createLinearGradient(
+        textCenterX - lineHalfSpan,
+        dividerY,
+        textCenterX - gapHalf,
+        dividerY,
+      );
+      leftLineGrad.addColorStop(0, "rgba(196, 164, 114, 0)");
+      leftLineGrad.addColorStop(1, "rgba(196, 164, 114, 0.65)");
+      context.strokeStyle = leftLineGrad;
+      context.lineWidth = 1;
+      context.beginPath();
+      context.moveTo(textCenterX - lineHalfSpan, dividerY);
+      context.lineTo(textCenterX - gapHalf, dividerY);
+      context.stroke();
+
+      const rightLineGrad = context.createLinearGradient(
+        textCenterX + gapHalf,
+        dividerY,
+        textCenterX + lineHalfSpan,
+        dividerY,
+      );
+      rightLineGrad.addColorStop(0, "rgba(196, 164, 114, 0.65)");
+      rightLineGrad.addColorStop(1, "rgba(196, 164, 114, 0)");
+      context.strokeStyle = rightLineGrad;
+      context.beginPath();
+      context.moveTo(textCenterX + gapHalf, dividerY);
+      context.lineTo(textCenterX + lineHalfSpan, dividerY);
+      context.stroke();
+
+      // Outer & inner diamond ornament
+      context.strokeStyle = "rgba(196, 164, 114, 0.85)";
+      context.lineWidth = 1.1;
+      context.beginPath();
+      context.moveTo(textCenterX, dividerY - 7);
+      context.lineTo(textCenterX + 7, dividerY);
+      context.lineTo(textCenterX, dividerY + 7);
+      context.lineTo(textCenterX - 7, dividerY);
+      context.closePath();
+      context.stroke();
+
+      context.fillStyle = "rgba(196, 164, 114, 0.75)";
+      context.beginPath();
+      context.moveTo(textCenterX, dividerY - 3);
+      context.lineTo(textCenterX + 3, dividerY);
+      context.lineTo(textCenterX, dividerY + 3);
+      context.lineTo(textCenterX - 3, dividerY);
+      context.closePath();
+      context.fill();
     };
 
     const observer = new ResizeObserver(drawCover);
@@ -339,6 +429,50 @@ export function EmotionalScratchCard({
         <div className="scratch-card-cameo" aria-hidden="true">
           <img src="/images/rose-crowned-abaya.webp" alt="" />
         </div>
+        {!isRevealed ? (
+          <div className="ambient-petals" aria-hidden="true">
+            {AMBIENT_PETALS.map((petal, index) => (
+              <span
+                key={index}
+                className={`ambient-petal ambient-petal--${petal.tone}`}
+                style={{
+                  left: petal.left,
+                  top: petal.top,
+                  width: `${petal.size}px`,
+                  height: `${Math.round(petal.size * 0.82)}px`,
+                  ["--ambient-rotate" as string]: `${petal.rotate}deg`,
+                  animationDelay: petal.delay,
+                  animationDuration: petal.duration,
+                }}
+              >
+                <svg viewBox="0 0 44 36" focusable="false">
+                  <path
+                    d={ROSE_PETAL_PATHS[index % ROSE_PETAL_PATHS.length]}
+                    fill={
+                      petal.tone === "red"
+                        ? "url(#ambient-red-petal)"
+                        : "url(#ambient-pink-petal)"
+                    }
+                  />
+                </svg>
+              </span>
+            ))}
+            <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+              <defs>
+                <linearGradient id="ambient-red-petal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#ef434c" />
+                  <stop offset="55%" stopColor="#c41020" />
+                  <stop offset="100%" stopColor="#860410" />
+                </linearGradient>
+                <linearGradient id="ambient-pink-petal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#fde0e4" />
+                  <stop offset="55%" stopColor="#f3a6b1" />
+                  <stop offset="100%" stopColor="#df7e8e" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        ) : null}
       </div>
 
       {isRevealed ? (

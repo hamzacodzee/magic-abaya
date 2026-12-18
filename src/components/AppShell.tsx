@@ -19,7 +19,7 @@ export function AppShell({ step, direction, onBack, children }: AppShellProps) {
     <div
       className={`app-shell ${isSelection ? "app-shell--selection" : ""} ${
         isReveal ? "app-shell--reveal-dark" : ""
-      }`}
+      } ${isSummary ? "app-shell--summary-dark" : ""}`}
     >
       <button
         type="button"

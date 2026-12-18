@@ -340,6 +340,15 @@ img {
   color: #f5efe4;
 }
 
+.app-shell--summary-dark {
+  background:
+    radial-gradient(ellipse 68% 62% at 14% 12%, rgba(128, 108, 66, 0.56) 0%, rgba(72, 58, 35, 0.22) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 46% at 54% 88%, rgba(114, 44, 28, 0.52) 0%, rgba(64, 24, 16, 0.2) 48%, transparent 74%),
+    radial-gradient(circle at 72% 42%, #3a2e20 0%, #241b13 55%, #19120d 100%);
+  color: #f5efe4;
+  overflow-x: hidden;
+}
+
 .app-main {
   flex: 1;
   width: 100%;
@@ -375,13 +384,15 @@ img {
   transform: translateX(-2px);
 }
 
-.app-shell--reveal-dark .app-back-btn {
+.app-shell--reveal-dark .app-back-btn,
+.app-shell--summary-dark .app-back-btn {
   border-color: rgba(215, 190, 147, 0.3);
   background: rgba(28, 25, 22, 0.78);
   color: #f5efe4;
 }
 
-.app-shell--reveal-dark .app-back-btn:hover {
+.app-shell--reveal-dark .app-back-btn:hover,
+.app-shell--summary-dark .app-back-btn:hover {
   background: #2a2520;
 }
 
@@ -1377,13 +1388,31 @@ img {
     radial-gradient(circle at top right, rgba(212, 195, 163, 0.16), transparent 55%),
     radial-gradient(circle at bottom left, rgba(212, 195, 163, 0.14), transparent 55%),
     #fdfbf6;
-  border: 1px solid #dfd6c5;
+  border: 1px solid rgba(255, 248, 234, 0.78);
   box-shadow:
-    0 22px 54px rgba(34, 31, 28, 0.11),
+    0 0 36px 10px rgba(255, 248, 235, 0.34),
+    0 0 72px 22px rgba(255, 244, 224, 0.2),
+    0 22px 54px rgba(18, 12, 8, 0.36),
     inset 0 0 0 8px rgba(247, 244, 238, 0.65);
   overflow: visible;
   animation: letter-card-emerge 0.65s var(--ease-silk) both;
   transition: box-shadow 0.45s ease, transform 0.45s var(--ease-luxury);
+}
+
+.letter-card::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: 34px;
+  background: radial-gradient(
+    ellipse at 48% 50%,
+    rgba(255, 250, 240, 0.42) 0%,
+    rgba(255, 246, 230, 0.22) 58%,
+    rgba(255, 242, 220, 0) 80%
+  );
+  filter: blur(18px);
+  pointer-events: none;
 }
 
 @keyframes letter-card-emerge {
@@ -1562,10 +1591,10 @@ img {
 
 .scratch-card-cameo {
   position: absolute;
-  top: -42%;
-  right: -16%;
+  top: -45%;
+  right: -13%;
   z-index: 3;
-  width: min(58vw, 470px);
+  width: min(62vw, 520px);
   opacity: 1;
   pointer-events: none;
 }
@@ -1574,24 +1603,70 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  transform: scaleY(0.93);
+  transform: scaleY(0.96);
   transform-origin: center top;
-  filter: drop-shadow(0 24px 22px rgba(18, 12, 8, 0.42));
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+  filter: drop-shadow(0 8px 24px rgba(255, 246, 228, 0.18));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.55) 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.55) 93%, transparent 100%);
+}
+
+.scratch-card-cameo::before {
+  content: "";
+  position: absolute;
+  left: -6%;
+  top: 28%;
+  width: 62%;
+  height: 54%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 228, 0.62) 0%, rgba(255, 242, 214, 0.2) 52%, transparent 74%);
+  filter: blur(22px);
 }
 
 .scratch-card-cameo::after {
   position: absolute;
-  right: 4%;
-  bottom: -3%;
-  left: 18%;
-  z-index: -1;
-  height: 10%;
+  right: 8%;
+  bottom: -2%;
+  left: 16%;
+  z-index: 1;
+  height: 15%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(22, 14, 10, 0.52), transparent 72%);
+  background: radial-gradient(ellipse, rgba(255, 248, 236, 0.5) 0%, rgba(255, 244, 226, 0.22) 54%, transparent 78%);
   content: "";
   filter: blur(18px);
+}
+
+.ambient-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ambient-petal {
+  position: absolute;
+  display: block;
+  transform-origin: center;
+  animation: ambient-petal-float ease-in-out infinite;
+  filter: drop-shadow(0 3px 6px rgba(18, 10, 6, 0.35));
+}
+
+.ambient-petal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes ambient-petal-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--ambient-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(3px, 6px, 0) rotate(calc(var(--ambient-rotate, 0deg) + 9deg));
+  }
 }
 
 .letter-scratch-canvas:focus-visible {
@@ -1666,6 +1741,28 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.app-shell--summary-dark .letter-action-secondary {
+  border-color: rgba(215, 190, 147, 0.36);
+  background: rgba(34, 27, 20, 0.78);
+  color: #f5efe4;
+}
+
+.app-shell--summary-dark .letter-action-secondary:hover {
+  border-color: rgba(228, 204, 162, 0.65);
+  background: rgba(52, 41, 30, 0.88);
+}
+
+.app-shell--summary-dark .letter-action-primary {
+  border-color: #f3e8d2;
+  background: #f3e8d2;
+  color: #241c14;
+}
+
+.app-shell--summary-dark .letter-action-primary:hover {
+  background: #fff6e5;
+  border-color: #fff6e5;
 }
 
 .letter-action-primary:hover {
@@ -1878,7 +1975,8 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rose-petal-layer {
+  .rose-petal-layer,
+  .ambient-petals {
     display: none;
   }
 
