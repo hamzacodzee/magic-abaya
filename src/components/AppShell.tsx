@@ -98,12 +98,6 @@ export function AppShell({
         </div>
       </main>
 
-      <footer className="app-footer">
-        {isSummary || isReveal ? null : (
-          <p className="app-footer-hint">Tap center design to select</p>
-        )}
-      </footer>
     </div>
   );
 }
-

@@ -269,6 +269,21 @@ export function CoverflowCarousel<T extends string>({
                     ✓
                   </span>
                 )}
+                {!hideAutoplay && total > 1 && isCenter && (
+                  <div
+                    className="coverflow-progress-track"
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(progress)}
+                    aria-label="Time until next design"
+                  >
+                    <div
+                      className="coverflow-progress-fill"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                )}
               </div>
             </button>
           );
@@ -318,32 +333,6 @@ export function CoverflowCarousel<T extends string>({
         )}
       </div>
 
-      {!hideAutoplay && total > 1 && (
-        <div className="coverflow-autoplay">
-          <div className="coverflow-autoplay-meta">
-            <span className="coverflow-autoplay-label">
-              {isPaused ? "Paused" : "Next design"}
-            </span>
-            <span className="coverflow-autoplay-count">
-              {activeIndex + 1} / {total}
-            </span>
-          </div>
-          <div
-            className="coverflow-autoplay-track"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(progress)}
-            aria-label="Time until next design"
-          >
-            <div
-              className="coverflow-autoplay-fill"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
-

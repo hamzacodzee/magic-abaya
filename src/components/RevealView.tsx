@@ -14,16 +14,46 @@ interface RevealViewProps {
 export function RevealView({ selections, onDiscover }: RevealViewProps) {
   const match = useMemo(() => matchInventory(selections), [selections]);
 
-  const items = useMemo<CoverflowItem<string>[]>(
+  const matchedItem = useMemo(
+    () => inventory.find((item) => item.id === match.inventoryItemId) ?? inventory[0],
+    [match.inventoryItemId],
+  );
+
+  const detailViews = useMemo<CoverflowItem<string>[]>(
     () =>
-      inventory.map((item) => ({
-        id: item.id,
-        title: item.name,
-        description: item.description,
-        image: item.images.full,
-        imageAlt: item.name,
-      })),
-    [],
+      matchedItem
+        ? [
+            {
+              id: "full",
+              title: "Full View",
+              description: matchedItem.name,
+              image: matchedItem.images.full,
+              imageAlt: `${matchedItem.name} full view`,
+            },
+            {
+              id: "front",
+              title: "Front",
+              description: "Sleeves & neckline",
+              image: matchedItem.images.front,
+              imageAlt: `${matchedItem.name} front view`,
+            },
+            {
+              id: "back",
+              title: "Back",
+              description: "Silhouette & hem",
+              image: matchedItem.images.back,
+              imageAlt: `${matchedItem.name} back view`,
+            },
+            {
+              id: "closeup",
+              title: "Close-up",
+              description: "Embroidery detail",
+              image: matchedItem.images.closeup,
+              imageAlt: `${matchedItem.name} close-up detail`,
+            },
+          ]
+        : [],
+    [matchedItem],
   );
 
   return (
@@ -39,14 +69,16 @@ export function RevealView({ selections, onDiscover }: RevealViewProps) {
             Your Signature <em>Abaya</em>
           </>
         }
-        subtitle="Swipe to explore. Tap Continue when you’re ready."
       />
 
-      <CoverflowCarousel
-        items={items}
-        selectedId={match.inventoryItemId}
-        hideAutoplay
-      />
+      {matchedItem && (
+        <CoverflowCarousel
+          items={detailViews}
+          selectedId="full"
+          hideDescription={false}
+          hideAutoplay
+        />
+      )}
 
       <div className="reveal-discover-wrap">
         <button

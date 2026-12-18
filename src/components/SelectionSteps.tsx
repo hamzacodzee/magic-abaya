@@ -40,7 +40,6 @@ export function MaterialStep({ value, pendingId, onSelect }: StepProps<MaterialI
             Begin with the <em>Fabric</em>
           </>
         }
-        subtitle="Swipe to browse. Tap the center design to choose."
       />
       <CoverflowCarousel
         items={items}
@@ -74,7 +73,6 @@ export function ShapeStep({ value, pendingId, onSelect }: StepProps<ShapeId>) {
             Find Your <em>Silhouette</em>
           </>
         }
-        subtitle="Swipe to browse. Tap the center design to choose."
       />
       <CoverflowCarousel
         items={items}
@@ -109,7 +107,6 @@ export function ColorStep({ value, pendingId, onSelect }: StepProps<ColorId>) {
             Choose Your <em>Colour</em>
           </>
         }
-        subtitle="Swipe to browse. Tap the center design to choose."
       />
       <CoverflowCarousel
         items={items}
@@ -150,7 +147,6 @@ export function EmbellishmentStep({
             Add a Touch of <em>Elegance</em>
           </>
         }
-        subtitle="Swipe to browse. Tap the center design to choose."
       />
       <CoverflowCarousel
         items={items}

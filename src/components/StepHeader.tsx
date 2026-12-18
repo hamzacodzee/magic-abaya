@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 interface StepHeaderProps {
   eyebrow: string;
   title: ReactNode;
-  subtitle: string;
+  subtitle?: string;
 }
 
 export function StepHeader({ eyebrow, title, subtitle }: StepHeaderProps) {
@@ -14,7 +14,7 @@ export function StepHeader({ eyebrow, title, subtitle }: StepHeaderProps) {
         {eyebrow}
       </p>
       <h1 className="step-title">{title}</h1>
-      <p className="step-subtitle">{subtitle}</p>
+      {subtitle ? <p className="step-subtitle">{subtitle}</p> : null}
     </div>
   );
 }
