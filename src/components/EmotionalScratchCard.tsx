@@ -336,6 +336,9 @@ export function EmotionalScratchCard({
             previousPoint.current = null;
           }}
         />
+        <div className="scratch-card-cameo" aria-hidden="true">
+          <img src="/images/rose-crowned-abaya.webp" alt="" />
+        </div>
       </div>
 
       {isRevealed ? (
