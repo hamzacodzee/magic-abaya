@@ -133,6 +133,7 @@ export default function App() {
         <ShapeStep
           value={selections.shape}
           pendingId={pendingSelection as ShapeId | null}
+          material={selections.material}
           onSelect={(value) => selectAndAdvance("shape", value, 2)}
         />
       )}
@@ -140,6 +141,8 @@ export default function App() {
         <ColorStep
           value={selections.color}
           pendingId={pendingSelection as ColorId | null}
+          material={selections.material}
+          shape={selections.shape}
           onSelect={(value) => selectAndAdvance("color", value, 3)}
         />
       )}
@@ -147,6 +150,9 @@ export default function App() {
         <EmbellishmentStep
           value={selections.embellishmentStyle}
           pendingId={pendingSelection as EmbellishmentId | null}
+          material={selections.material}
+          shape={selections.shape}
+          color={selections.color}
           onSelect={(value) => selectAndAdvance("embellishmentStyle", value, 4)}
         />
       )}

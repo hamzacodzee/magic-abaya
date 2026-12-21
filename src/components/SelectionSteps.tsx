@@ -1,5 +1,13 @@
 import { useMemo } from "react";
-import { colors, embellishments, materials, shapes } from "../data/catalog";
+import {
+  colors,
+  embellishments,
+  getColorStepImage,
+  getEmbellishmentStepImage,
+  getShapeStepImage,
+  materials,
+  shapes,
+} from "../data/catalog";
 import type { ColorId, EmbellishmentId, MaterialId, ShapeId } from "../data/types";
 import { CoverflowCarousel } from "./CoverflowCarousel";
 import type { CoverflowItem } from "./CoverflowCarousel";
@@ -51,17 +59,25 @@ export function MaterialStep({ value, pendingId, onSelect }: StepProps<MaterialI
   );
 }
 
-export function ShapeStep({ value, pendingId, onSelect }: StepProps<ShapeId>) {
+interface ShapeStepProps extends StepProps<ShapeId> {
+  material?: MaterialId;
+}
+
+export function ShapeStep({ value, pendingId, material, onSelect }: ShapeStepProps) {
   const items = useMemo<CoverflowItem<ShapeId>[]>(
     () =>
-      shapes.map((item) => ({
-        id: item.id,
-        title: item.name,
-        description: item.description,
-        image: item.image,
-        imageAlt: `${item.name} abaya silhouette`,
-      })),
-    [],
+      shapes.map((item) => {
+        const { image, fallbackImage } = getShapeStepImage(item.id, material);
+        return {
+          id: item.id,
+          title: item.name,
+          description: item.description,
+          image,
+          fallbackImage,
+          imageAlt: `${material ? `${material} ` : ""}${item.name} abaya silhouette`,
+        };
+      }),
+    [material],
   );
 
   return (
@@ -84,18 +100,33 @@ export function ShapeStep({ value, pendingId, onSelect }: StepProps<ShapeId>) {
   );
 }
 
-export function ColorStep({ value, pendingId, onSelect }: StepProps<ColorId>) {
+interface ColorStepProps extends StepProps<ColorId> {
+  material?: MaterialId;
+  shape?: ShapeId;
+}
+
+export function ColorStep({
+  value,
+  pendingId,
+  material,
+  shape,
+  onSelect,
+}: ColorStepProps) {
   const items = useMemo<CoverflowItem<ColorId>[]>(
     () =>
-      colors.map((item) => ({
-        id: item.id,
-        title: item.name,
-        description: COLOR_DESCRIPTIONS[item.id],
-        image: item.image,
-        imageAlt: `${item.name} abaya`,
-        swatchTone: item.tone,
-      })),
-    [],
+      colors.map((item) => {
+        const { image, fallbackImage } = getColorStepImage(item.id, material, shape);
+        return {
+          id: item.id,
+          title: item.name,
+          description: COLOR_DESCRIPTIONS[item.id],
+          image,
+          fallbackImage,
+          imageAlt: `${item.name} abaya`,
+          swatchTone: item.tone,
+        };
+      }),
+    [material, shape],
   );
 
   return (
@@ -118,21 +149,39 @@ export function ColorStep({ value, pendingId, onSelect }: StepProps<ColorId>) {
   );
 }
 
+interface EmbellishmentStepProps extends StepProps<EmbellishmentId> {
+  material?: MaterialId;
+  shape?: ShapeId;
+  color?: ColorId;
+}
+
 export function EmbellishmentStep({
   value,
   pendingId,
+  material,
+  shape,
+  color,
   onSelect,
-}: StepProps<EmbellishmentId>) {
+}: EmbellishmentStepProps) {
   const items = useMemo<CoverflowItem<EmbellishmentId>[]>(
     () =>
-      embellishments.map((style) => ({
-        id: style.id,
-        title: style.name,
-        description: style.description,
-        image: style.mainImage,
-        imageAlt: `${style.name} embellishment detail`,
-      })),
-    [],
+      embellishments.map((style) => {
+        const { image, fallbackImage } = getEmbellishmentStepImage(
+          style.id,
+          material,
+          shape,
+          color,
+        );
+        return {
+          id: style.id,
+          title: style.name,
+          description: style.description,
+          image,
+          fallbackImage,
+          imageAlt: `${style.name} embellishment detail`,
+        };
+      }),
+    [material, shape, color],
   );
 
   return (

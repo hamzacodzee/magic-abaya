@@ -6,6 +6,7 @@ export interface CoverflowItem<T extends string = string> {
   title: string;
   description?: string;
   image: string;
+  fallbackImage?: string;
   imageAlt?: string;
   swatchTone?: string;
 }
@@ -260,9 +261,17 @@ export function CoverflowCarousel<T extends string>({
             >
               <div className="coverflow-card-frame">
                 <img
+                  key={item.image}
                   src={item.image}
                   alt={item.imageAlt ?? item.title}
                   draggable={false}
+                  onError={(event) => {
+                    const img = event.currentTarget;
+                    if (item.fallbackImage && !img.dataset.fallbackApplied) {
+                      img.dataset.fallbackApplied = "1";
+                      img.src = item.fallbackImage;
+                    }
+                  }}
                 />
                 {isSelected && (
                   <span className="coverflow-selected-badge" aria-hidden="true">

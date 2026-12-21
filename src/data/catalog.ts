@@ -397,3 +397,54 @@ export const getColor = (id: ColorId) => colors.find((item) => item.id === id)!;
 export const getEmbellishment = (id: EmbellishmentId) =>
   embellishments.find((item) => item.id === id)!;
 export const getInventoryItem = (id: string) => inventory.find((item) => item.id === id);
+
+export function getShapeStepImage(shape: ShapeId, material?: MaterialId) {
+  const fallbackImage = getShape(shape).image;
+  return {
+    image: material ? `/images/steps/${material}/${shape}.webp` : fallbackImage,
+    fallbackImage,
+  };
+}
+
+export function getColorStepImage(
+  color: ColorId,
+  material?: MaterialId,
+  shape?: ShapeId,
+) {
+  const fallbackImage = getColor(color).image;
+  return {
+    image:
+      material && shape
+        ? `/images/steps/${material}/${shape}/${color}.webp`
+        : fallbackImage,
+    fallbackImage,
+  };
+}
+
+export function getEmbellishmentStepImage(
+  embellishment: EmbellishmentId,
+  material?: MaterialId,
+  shape?: ShapeId,
+  color?: ColorId,
+) {
+  const exactInventory =
+    material && shape && color
+      ? inventory.find(
+          (item) =>
+            item.material === material &&
+            item.shape === shape &&
+            item.color === color &&
+            item.embellishmentStyle === embellishment,
+        )
+      : undefined;
+  const fallbackImage =
+    exactInventory?.images.full ?? getEmbellishment(embellishment).mainImage;
+
+  return {
+    image:
+      material && shape && color
+        ? `/images/steps/${material}/${shape}/${color}/${embellishment}.webp`
+        : fallbackImage,
+    fallbackImage,
+  };
+}
