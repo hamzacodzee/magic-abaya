@@ -398,6 +398,37 @@ export const getEmbellishment = (id: EmbellishmentId) =>
   embellishments.find((item) => item.id === id)!;
 export const getInventoryItem = (id: string) => inventory.find((item) => item.id === id);
 
+const generatedStep04Images = new Set([
+  "nida/a-line/black/golden-grace",
+  "nida/a-line/black/golden-heritage",
+  "nida/a-line/black/midnight-beauty",
+  "nida/a-line/black/royal-sparkle",
+  "nida/a-line/black/silver-elegance",
+  "nida/a-line/pink/silver-elegance",
+  "nida/umbrella/black/elegant-lace",
+  "nida/umbrella/black/golden-grace",
+  "nida/umbrella/black/golden-heritage",
+  "nida/umbrella/black/midnight-beauty",
+  "nida/umbrella/black/royal-sparkle",
+  "nida/umbrella/chocolate/golden-grace",
+  "nida/umbrella/chocolate/golden-heritage",
+  "nida/umbrella/chocolate/midnight-beauty",
+  "nida/umbrella/chocolate/royal-sparkle",
+  "nida/umbrella/chocolate/silver-elegance",
+  "nida/umbrella/emerald/elegant-lace",
+  "nida/umbrella/emerald/golden-grace",
+  "nida/umbrella/emerald/golden-heritage",
+  "nida/umbrella/emerald/midnight-beauty",
+  "nida/umbrella/emerald/royal-sparkle",
+  "nida/umbrella/chocolate/elegant-lace",
+  "nida/umbrella/pink/elegant-lace",
+  "nida/umbrella/pink/golden-grace",
+  "nida/umbrella/pink/golden-heritage",
+  "nida/umbrella/pink/midnight-beauty",
+  "nida/umbrella/pink/royal-sparkle",
+  "nida/umbrella/pink/silver-elegance",
+]);
+
 export function getShapeStepImage(shape: ShapeId, material?: MaterialId) {
   const fallbackImage = getShape(shape).image;
   return {
@@ -439,12 +470,18 @@ export function getEmbellishmentStepImage(
       : undefined;
   const fallbackImage =
     exactInventory?.images.full ?? getEmbellishment(embellishment).mainImage;
+  const configurationKey =
+    material && shape && color
+      ? `${material}/${shape}/${color}/${embellishment}`
+      : undefined;
 
   return {
     image:
-      material && shape && color
-        ? `/images/steps/${material}/${shape}/${color}/${embellishment}.webp`
-        : fallbackImage,
+      configurationKey && generatedStep04Images.has(configurationKey)
+        ? `/images/generated/step04/${configurationKey}.jpg`
+        : material && shape && color
+          ? `/images/steps/${material}/${shape}/${color}/${embellishment}.webp`
+          : fallbackImage,
     fallbackImage,
   };
 }
