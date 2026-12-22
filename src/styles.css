@@ -1082,6 +1082,19 @@ img {
   color: rgba(245, 239, 228, 0.68);
 }
 
+.reveal-pending-message {
+  max-width: 440px;
+  margin: auto;
+  padding: 22px 26px;
+  border: 1px solid rgba(215, 190, 147, 0.22);
+  border-radius: 14px;
+  color: rgba(245, 239, 228, 0.78);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+}
+
 .reveal-match {
   width: min(720px, 92vw);
   min-height: 0;
