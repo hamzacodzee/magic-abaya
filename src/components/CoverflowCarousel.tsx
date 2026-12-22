@@ -6,6 +6,7 @@ export interface CoverflowItem<T extends string = string> {
   title: string;
   description?: string;
   image: string;
+  imageFit?: "cover" | "contain";
   fallbackImage?: string;
   imageAlt?: string;
   swatchTone?: string;
@@ -265,6 +266,7 @@ export function CoverflowCarousel<T extends string>({
                   src={item.image}
                   alt={item.imageAlt ?? item.title}
                   draggable={false}
+                  style={{ objectFit: item.imageFit ?? "cover" }}
                   onError={(event) => {
                     const img = event.currentTarget;
                     if (item.fallbackImage && !img.dataset.fallbackApplied) {

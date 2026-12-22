@@ -8,6 +8,23 @@ import { StepHeader } from "./StepHeader";
 
 const generatedRevealConfigurations = new Set([
   "nida/umbrella/chocolate/elegant-lace",
+  "nida/a-line/black/golden-grace",
+  "nida/a-line/black/golden-heritage",
+  "nida/a-line/black/midnight-beauty",
+  "nida/a-line/black/royal-sparkle",
+  "nida/a-line/black/silver-elegance",
+  "nida/a-line/pink/silver-elegance",
+  "nida/umbrella/black/elegant-lace",
+  "nida/umbrella/black/golden-grace",
+  "nida/umbrella/black/golden-heritage",
+  "nida/umbrella/black/midnight-beauty",
+  "nida/umbrella/black/royal-sparkle",
+  "nida/umbrella/chocolate/golden-grace",
+  "nida/umbrella/chocolate/golden-heritage",
+  "nida/umbrella/chocolate/midnight-beauty",
+  "nida/umbrella/chocolate/royal-sparkle",
+  "nida/umbrella/chocolate/silver-elegance",
+  "nida/umbrella/emerald/elegant-lace",
 ]);
 
 interface RevealViewProps {
@@ -43,19 +60,42 @@ export function RevealView({ selections, onDiscover }: RevealViewProps) {
       "/images/generated/step04/",
     );
     const name = exactItem?.name ?? "Your selected design";
-    const images = generatedReveal
+    if (generatedReveal) {
+      const revealPath = `/images/generated/reveal/${configurationKey}`;
+      return [
+        {
+          id: "front",
+          title: "Full Front",
+          description: "Full-length front view",
+          image: `${revealPath}/front.jpg`,
+          imageFit: "contain",
+          imageAlt: `${name} full front view`,
+        },
+        {
+          id: "back",
+          title: "Full Back",
+          description: "Full-length back view",
+          image: `${revealPath}/back.jpg`,
+          imageFit: "contain",
+          imageAlt: `${name} full back view`,
+        },
+        {
+          id: "closeup",
+          title: "Sleeve Close-up",
+          description: "Sleeve embellishment detail",
+          image: `${revealPath}/sleeves.jpg`,
+          imageFit: "contain",
+          imageAlt: `${name} sleeve close-up detail`,
+        },
+      ];
+    }
+
+    const images = exactItem
       ? {
-          full: selectedImage,
-          front: `/images/generated/reveal/${configurationKey}/front.jpg`,
-          back: `/images/generated/reveal/${configurationKey}/back.jpg`,
-          closeup: `/images/generated/reveal/${configurationKey}/sleeves.jpg`,
+          ...exactItem.images,
+          full: hasSelectedPreview ? selectedImage : exactItem.images.full,
         }
-      : exactItem
-        ? {
-            ...exactItem.images,
-            full: hasSelectedPreview ? selectedImage : exactItem.images.full,
-          }
-        : undefined;
+      : undefined;
 
     if (!images) {
       return hasSelectedPreview
@@ -95,7 +135,7 @@ export function RevealView({ selections, onDiscover }: RevealViewProps) {
       },
       {
         id: "closeup",
-        title: generatedReveal ? "Sleeve Close-up" : "Close-up",
+        title: "Close-up",
         description: "Sleeve embellishment detail",
         image: images.closeup,
         imageAlt: `${name} sleeve close-up detail`,
